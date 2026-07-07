@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>AspisVault | 100% Offline AES-256 Cyber-Security Data Locker</title>
+    <meta name="description" content="Protect your sensitive files locally. AspisVault is an ultra-lightweight, offline AES-256 cyber-security toolkit. No servers, no tracking, total privacy.">
+    <meta name="keywords" content="cyber-security, offline encryption, AES-256, data locker, file protection, privacy toolkit, secure vault, local storage">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="coverage" content="Worldwide">
+    
+    <link rel="icon" type="image/x-icon" href="fc.ico">
+    <link rel="icon" type="image/png" href="fc.png">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://aspisvault.com/">
+    <meta property="og:title" content="AspisVault | 100% Offline Cyber-Security & Data Protection">
+    <meta property="og:description" content="Lock and hide your sensitive data locally with military-grade AES-256 encryption. Zero cloud, zero tracking, zero compromises.">
+    <meta property="og:image" content="http://aspisvault.com/logo.gif">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AspisVault | Offline AES-256 Data Encryption Toolkit">
+    <meta name="twitter:description" content="Take back your digital privacy. Protect your passwords and files locally with no cloud or server security compromises.">
+    <style>
+        /* CYBERPUNK DARK MODE THEME */
+        :root {
+            --bg-color: #0B0F19;
+            --card-bg: #151D30;
+            --text-color: #E2E8F0;
+            --text-muted: #94A3B8;
+            --accent-cyan: #00F2FE;
+            --accent-blue: #0066FF;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        header {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .logo-gif {
+            max-width: 550px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px var(--accent-cyan));
+        }
+
+        /* TYPING EFFECT TICKER */
+        .ticker-container {
+            height: 20px;
+            margin-bottom: 20px;
+        }
+        #typing-text {
+            color: var(--accent-cyan);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-right: 2px solid var(--accent-cyan);
+            white-space: nowrap;
+            padding-right: 5px;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 10px 0;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 20px auto 40px auto;
+        }
+
+        /* MARKETING HOOK STYLE */
+        .marketing-hook {
+            max-width: 800px;
+            margin: 40px auto 30px auto;
+            text-align: center;
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.05);
+        }
+        .warning-tag {
+            background: #EF4444;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+        .marketing-hook h2 {
+            font-size: 1.8rem;
+            color: #FF4A4A;
+            margin-top: 15px;
+        }
+        .hook-text {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .hook-solution {
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        .use-cases-box {
+            margin-top: 25px;
+            text-align: left;
+            background: rgba(11, 15, 25, 0.6);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-cyan);
+        }
+        .use-cases-box h3 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+        .use-cases-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .use-case-item {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .use-case-item strong {
+            color: var(--text-color);
+        }
+
+        /* PRIVACY MANIFESTO STYLES */
+        .manifesto-container {
+            display: flex;
+            gap: 20px;
+            margin: 30px auto 40px auto;
+            max-width: 860px;
+            text-align: left;
+        }
+        .manifesto-block {
+            flex: 1;
+            background: rgba(21, 29, 48, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .block-ticks {
+            border-left: 4px solid #10B981; /* Emerald Green */
+        }
+        .block-crosses {
+            border-left: 4px solid #EF4444; /* Crimson Red */
+        }
+        .manifesto-block h4 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+        .block-ticks h4 { color: #10B981; }
+        .block-crosses h4 { color: #EF4444; }
+        
+        .manifesto-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .manifesto-list li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .manifesto-list strong {
+            color: #fff;
+        }
+        .icon-tick {
+            color: #10B981;
+            font-weight: bold;
+        }
+        .icon-cross {
+            font-size: 0.9rem;
+        }
+
+        /* NEON BUTTON GROUP */
+        .cta-group-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px auto 40px auto;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 16px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.8);
+        }
+
+        .btn-cta-outline {
+            background: transparent !important;
+            color: var(--accent-cyan) !important;
+            border: 2px solid var(--accent-cyan);
+            box-shadow: none;
+        }
+        .btn-cta-outline:hover {
+            background: rgba(0, 242, 254, 0.1) !important;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-cta svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* RESPONSIVE VIDEO SECTION (2x2 GRID) */
+        .video-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: rgba(21, 29, 48, 0.5);
+            border-radius: 16px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 242, 254, 0.1);
+        }
+        .video-section h2 {
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        .video-section .video-grid-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        video, iframe { width: 100%; height: 100%; object-fit: cover; border: none; }
+
+        /* DYNAMIC GRID FOR CORE CAPABILITIES & PORTABILITY */
+        .section-title {
+            font-size: 2.2rem;
+            color: #fff;
+            text-align: center;
+            margin-top: 80px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        .cap-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        .cap-card:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.05);
+        }
+        .cap-card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cap-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* SECURITY MATRIX (ANTI-FORENSICS) */
+        .matrix-box {
+            background: rgba(21, 29, 48, 0.4);
+            border: 1px dashed rgba(0, 242, 254, 0.2);
+            border-radius: 16px;
+            padding: 35px;
+            margin-top: 30px;
+        }
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .matrix-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        .matrix-item::before {
+            content: "⚡";
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        /* FEATURES Z-LAYOUT */
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 60px 0;
+        }
+        .feature-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .feature-text { flex: 1; }
+        .feature-text h2 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .feature-text p { color: var(--text-muted); font-size: 1.1rem; }
+        .feature-image {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            aspect-ratio: 16/10;
+        }
+        .feature-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* TECH SPECS TABLE */
+        .specs-section { padding: 40px 0; }
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .specs-table th, .specs-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .specs-table th { background-color: rgba(0, 102, 255, 0.2); color: var(--accent-cyan); }
+        .specs-table tr:last-child td { border-bottom: none; }
+
+        /* FOOTER & COMPLIANCE LINKS */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 40px 0;
+            margin-top: 80px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .footer-grid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-grid a { color: var(--accent-cyan); text-decoration: none; }
+        
+        .legal-links {
+            display: flex;
+            gap: 15px;
+        }
+        .legal-links a {
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .legal-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* MODAL INFRASTRUCTURE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 15, 25, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 12px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 35px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+            text-align: left;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+        .close-modal:hover {
+            color: var(--accent-cyan);
+        }
+        .modal-content h2 {
+            color: #fff;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 12px;
+            font-size: 1.8rem;
+        }
+        .modal-content h3 {
+            color: var(--accent-cyan);
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+        .modal-content p, .modal-content ul li {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .modal-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        .modal-content ul li {
+            margin-bottom: 8px;
+        }
+
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--accent-cyan); } }
+        
+        /* RESPONSIVE BREAKPOINTS */
+        @media (max-width: 768px) {
+            .video-grid { grid-template-columns: 1fr; gap: 20px; }
+            .cta-group-container { flex-direction: column; gap: 15px; align-items: center; }
+            .btn-cta { width: 80%; justify-content: center; }
+            .feature-row, .feature-row:nth-child(even) { flex-direction: column; text-align: center; }
+            h1 { font-size: 2.2rem; }
+            .footer-grid { flex-direction: column; text-align: center; }
+            .legal-links { justify-content: center; flex-wrap: wrap; }
+            .matrix-box { padding: 20px; }
+            .manifesto-container { flex-direction: column; padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <img src="logo.gif" alt="AspisVault - Offline AES-256 Cyber-Security Data Locker Logo" class="logo-gif">
+            
+            <div class="ticker-container">
+                <span id="typing-text"></span>
+            </div>
+
+            <h1>Take Back Your Digital Privacy with AspisVault.</h1>
+            <p class="subtitle">An ultra-lightweight, 100% offline AES-256 cyber-security toolkit designed to lock, hide, and protect your sensitive data locally. No servers, no tracking, no compromises.</p>
+            
+            <div class="marketing-hook">
+                <span class="warning-tag">🚨 SECURITY WARNING</span>
+                <h2>Is Your Most Sensitive Data Sitting Exposed on Your PC?</h2>
+                <p class="hook-text">
+                    Every plain text file with passwords, every scanned ID, and every financial record left open in your folders is a ticking time bomb. A single malware infection, phishing attack, or a lost laptop can wipe out your savings and turn your private life into <strong>dark web leverage</strong>. 
+                </p>
+                <p class="hook-solution">
+                    Stop taking chances. Freeze out hackers and corporate snoops today. Move your digital footprint into <strong>AspisVault</strong>—an impenetrable, 100% offline fortress driven by military-grade AES-256-GCM encryption.
+                </p>
+
+                <div class="use-cases-box">
+                    <h3>One Tool. Absolute Control. Protect Everything That Matters:</h3>
+                    <div class="use-cases-list">
+                        <div class="use-case-item">💳 <strong>Financial Vault:</strong> Lock away banking credentials, IBANs, and credit cards far out of reach from spyware.</div>
+                        <div class="use-case-item">🔑 <strong>Master Password Safe:</strong> Consolidate your crucial account keys and master passwords in one encrypted file.</div>
+                        <div class="use-case-item">📄 <strong>Identity & Document Locker:</strong> Secure high-risk assets like Passports, IDs, driver's licenses, and legal contracts.</div>
+                        <div class="use-case-item">🖼️ <strong>Confidential Media Capsule:</strong> Embed private family photos, work blueprints, or personal videos safely.</div>
+                        <div class="use-case-item">📝 <strong>Encrypted Private Journal:</strong> Log your daily thoughts, business strategies, or private ideas via secure text or real-time audio recording with zero leak risk.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="manifesto-container">
+                <div class="manifesto-block block-ticks">
+                    <h4>What You Gain</h4>
+                    <ul class="manifesto-list">
+                        <li><span class="icon-tick">✔</span> 100% Offline Autonomy & Data Sovereignty</li>
+                        <li><span class="icon-tick">✔</span> Military-Grade AES-256-GCM Protection</li>
+                        <li><span class="icon-tick">✔</span> Instant Portable Execution via USB</li>
+                        <li><span class="icon-tick">✔</span> Lifetime Ownership — One-Time Purchase</li>
+                    </ul>
+                </div>
+
+                <div class="manifesto-block block-crosses">
+                    <h4>What We Eliminate</h4>
+                    <ul class="manifesto-list">
+                        <li><span class="icon-cross">❌</span> <strong>No Telemetry & Tracking:</strong> Not a single byte of your data or behavior is logged or monitored.</li>
+                        <li><span class="icon-cross">❌</span> <strong>No Cloud Middlemen:</strong> Your vault never touches remote networks or central servers.</li>
+                        <li><span class="icon-cross">❌</span> <strong>No Accounts or Profiles:</strong> No usernames to register, no databases to get breached.</li>
+                        <li><span class="icon-cross">❌</span> <strong>No Monthly Subscription Fees:</strong> No forced recurring billing or hidden renewal traps.</li>
+                        <li><span class="icon-cross">❌</span> <strong>Zero Third-Party Risk:</strong> No corporate snoops harvesting your life for ads or darker motives.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta-group-container">
+                <a href="https://aspisvault.gumroad.com/l/ToolKit" class="btn-cta" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 18c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2M7 18c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2m.17-2.75l-.03-.12L4.27 4H2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1v2h2l3.6 7.59L5.25 14c-.23.41-.35.88-.35 1.37 0 1.66 1.34 3 3 3h12v-2H8.5c-.14 0-.25-.11-.25-.25"></path>
+                    </svg>
+                    Buy via Gumroad – $9.99
+                </a>
+
+                <a href="https://aspisvault.lemonsqueezy.com/checkout/buy/173e86ae-3bfb-4dec-8fcc-d15abdf74feb" class="btn-cta btn-cta-outline" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"></path>
+                    </svg>
+                    Buy via LemonSqueezy – $9.99
+                </a>
+            </div>
+        </header>
+
+        <section class="video-section">
+            <h2>See AspisVault in Action</h2>
+            <div class="video-grid-subtitle">Explore our technical demonstrations and user workflows.</div>
+            
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/xrZhSv_KaKQ" 
+                        title="AspisVault Intro: How to enter a Secure Vault.Lock & Encrypt Files with AES-256 (Windows)" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/VryjY5L1oMs" 
+                        title="ASPISVAULT Text Editor Guide: Fast Formatting & External File Importing" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/IYfFyTyZD7o" 
+                        title="How AspisVault Handles Massive Files and Multi Format Imports" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/zbFAGmaTyw8" 
+                        title="How to Store & View Images inside a 100% Encrypted Vault | AspisVault Demo" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/W4uH5Pz7PKs" 
+                        title="How to Securely Insert & Play 4K Encrypted Videos into the secure editor | AspisVault Demo" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Core Capabilities</h2>
+        <div class="section-subtitle">A heavy-duty suite designed for uncompromising file and data locker security.</div>
+        
+        <div class="capabilities-grid">
+            <div class="cap-card">
+                <h3><span>🔐</span> AES-256-GCM Encryption</h3>
+                <p>Authenticated encryption using advanced Argon2id key derivation. Completely resistant to brute-force attacks.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>📝</span> Rich Text Engine</h3>
+                <p>Full-featured editor with advanced formatting, custom typography, and real-time local encryption workflows.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🖼️</span> Media Collages</h3>
+                <p>Securely embed, view, and browse multiple high-resolution images within a single encrypted .asv container.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🎬</span> Ultra-Large Video Support</h3>
+                <p>Stream and play complex videos up to 12 GB with on-the-fly decryption algorithms and a absolute zero RAM footprint.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🎙️</span> Encrypted Audio Streaming</h3>
+                <p>Real-time disk streaming engineered for unlimited recording lengths equipped with responsive waveform visualization.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>📄</span> Universal File Vault</h3>
+                <p>Embed any specific file type (PDF, EXE, ISO, ZIP) and manage them securely with dedicated Export/Update workflows.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>💾</span> Pro HTML Export</h3>
+                <p>Generate completely portable, decrypted HTML packages with all assets safely linked for independent offline viewing.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>👁️</span> Read-Only Integrity</h3>
+                <p>Utilize a strict secure viewing mode designed to completely prevent accidental data modifications or unauthorized metadata changes.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🛡️</span> Multi-Layer Recovery</h3>
+                <p>Automatic encrypted .meta backups explicitly protect your data against unexpected application crashes or power failures.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🗜️</span> Smart Compaction</h3>
+                <p>Instant tombstone file deletion backed by optional background compaction parameters to permanently reclaim storage space.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Portability & Zero Traces</h2>
+        <div class="section-subtitle">Take your security ecosystem anywhere in the world on a standard thumb drive.</div>
+        
+        <div class="capabilities-grid">
+            <div class="cap-card">
+                <h3><span>🚀</span> Truly Portable Architecture</h3>
+                <p>Absolutely no installation required. Runs fluidly and directly from a USB stick or external hard disk on any modern Windows PC.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🧹</span> Zero System Contamination</h3>
+                <p>All temporary actions are executed exclusively inside the local directory. Windows %TEMP%, AppData, and registries are never touched.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>🔒</span> Intelligent Auto-Cleanup</h3>
+                <p>On startup, AspisVault scrubs any orphaned files from power failures. On exit, all localized session traces are permanently wiped.</p>
+            </div>
+            <div class="cap-card">
+                <h3><span>💡</span> Use Anywhere, Leave Nothing</h3>
+                <p>Plug your drive in, execute your work securely, unplug it and walk away. The host machine remains completely free of evidence.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Security & Anti-Forensics Matrix</h2>
+        <div class="section-subtitle">Deep defensive layers engineered to bypass forensics and intercept tracking vectors.</div>
+        
+        <div class="matrix-box">
+            <div class="matrix-grid">
+                <div class="matrix-item">Unique random salts and IVs for every unique session/file.</div>
+                <div class="matrix-item">Vault Key is never persisted or stored in plain text anywhere.</div>
+                <div class="matrix-item">Secure RAM scrubbing — active memory is wiped and freed immediately after use.</div>
+                <div class="matrix-item">Anti-Screenshot / Screen Capture protection powered by Windows WDA.</div>
+                <div class="matrix-item">Active Debugger detection and deep startup integrity validation checks.</div>
+                <div class="matrix-item">Brute-force mitigation infrastructure with exponential backoff timers.</div>
+                <div class="matrix-item">Clipboard auto-clear parameters and active Anti-Paste protection protocols.</div>
+                <div class="matrix-item">Zero-fill temporary file shredding routines executed after every close.</div>
+                <div class="matrix-item">Panic-Key support for instantaneous, emergency application shutdown.</div>
+                <div class="matrix-item">Encrypted .meta crash-recovery operational backup system.</div>
+                <div class="matrix-item">Orphan chunk detection on open — blocks silent data accumulation.</div>
+            </div>
+        </div>
+
+        <section style="margin-top: 40px;">
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h2>Military-Grade AES-256 Encryption</h2>
+                    <p>Protect your passwords, personal files, and sensitive credentials with the world's most trusted encryption standard. Your data is converted into an unbreachable vault that only your master password can unlock.</p>
+                </div>
+                <div class="feature-image">
+                    <img src="screenshot1.png" alt="AspisVault Military-Grade AES-256 Encryption User Interface Dashboard">
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h2>100% Offline & Zero-Trust</h2>
+                    <p>AspisVault runs entirely on your local machine. It never connects to the internet, uses no remote servers, and collects zero user data. What happens in your vault, stays in your vault.</p>
+                </div>
+                <div class="feature-image">
+                    <img src="screenshot2.png" alt="AspisVault 100% Offline and Zero-Knowledge Privacy Architecture">
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h2>Ultra-Lightweight & Portable</h2>
+                    <p>Built for speed and efficiency. AspisVault launches instantly, consumes near-zero system resources, and can be run directly from a USB drive without installation. Cyber-security in your pocket.</p>
+                </div>
+                <div class="feature-image">
+                    <img src="screenshot3.png" alt="AspisVault Portable Cyber Security Toolkit Running from USB Drive">
+                </div>
+            </div>
+        </section>
+
+        <section class="specs-section">
+            <h2>Technical Specifications</h2>
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Specification Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Supported OS</strong></td><td>Windows 10 / 11 (64-bit)</td></tr>
+                    <tr><td><strong>Format</strong></td><td>Installer (.exe) & Portable (.zip)</td></tr>
+                    <tr><td><strong>License Type</strong></td><td>Lifetime Personal Use</td></tr>
+                    <tr><td><strong>Internet Required</strong></td><td>No (100% Offline Ecosystem)</td></tr>
+                    <tr><td><strong>Encryption Core</strong></td><td>AES-256 Bit</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <div class="footer-grid">
+                <div>🛡️ 30-Day Money-Back Guarantee. Secure purchase via Lemon Squeezy & Gumroad.</div>
+                <div>Need help? <a href="mailto:info@aspisvault.com">info@aspisvault.com</a></div>
+                <div class="legal-links">
+                    <a onclick="openModal('privacy-modal')">Privacy Policy</a> | 
+                    <a onclick="openModal('terms-modal')">Terms of Service</a> | 
+                    <a onclick="openModal('refund-modal')">Refund Policy</a>
+                </div>
+                <div>© 2026 AspisVault. All rights reserved.</div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="privacy-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('privacy-modal')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <p><strong>Last updated: June 24, 2026</strong></p>
+            <p>At AspisVault, your privacy is our absolute directive. Because our application operates entirely on a local infrastructure, this Privacy Policy outlines our data-free ecosystem.</p>
+            
+            <h3>1. Zero Data Collection</h3>
+            <p>AspisVault <strong>does not collect, harvest, store, or transmit</strong> any personal metrics, data, credentials, encryption keys, files, or text logs. Everything you type, embed, record, or encrypt is executed purely within your device’s volatile local memory (RAM) and personal storage drives.</p>
+            
+            <h3>2. 100% Offline Operation</h3>
+            <p>The core software architecture operates entirely offline. It does not initiate network hooks, communicate with cloud relays, or contain tracking telemetry vectors. Your encrypted data packets remain entirely under your localized physical sovereignty.</p>
+            
+            <h3>3. E-Commerce Transactions</h3>
+            <p>Software purchases and licensing checkouts are securely handled through our trusted third-party payment infrastructure nodes (Gumroad and Lemon Squeezy). We never receive, log, or maintain records of your financial parameters or credit card data.</p>
+        </div>
+    </div>
+
+    <div id="terms-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('terms-modal')">&times;</button>
+            <h2>Terms of Service</h2>
+            <p><strong>Last updated: June 24, 2026</strong></p>
+            <p>Please review these Terms of Service carefully before utilizing the AspisVault utility.</p>
+            
+            <h3>1. Software License</h3>
+            <p>Upon validation of payment, you are granted a non-exclusive, non-transferable, lifelong personal deployment license to execute AspisVault on your localized operating environments.</p>
+            
+            <h3>2. Zero-Knowledge Framework & User Responsibility</h3>
+            <p>AspisVault is engineered strictly under a Zero-Knowledge paradigm. Your Master Password is your exclusive decryption token and is never held, mirrored, or recoverable by us. **If you lose or forget your Master Password, your encrypted data becomes mathematically impossible to recover.** We carry zero system authority to bypass, unlock, or retrieve lost assets.</p>
+            
+            <h3>3. Limitation of Liability</h3>
+            <p>The tool suite is provided on an "as-is" and "as-available" specification framework. While built with robust multi-layer recovery mechanics, the developer cannot be held liable for any data loss stemming from physical hardware failures, user-induced key deletion, system corruption, or third-party host compromises.</p>
+        </div>
+    </div>
+
+    <div id="refund-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('refund-modal')">&times;</button>
+            <h2>Refund Policy</h2>
+            <p><strong>Last updated: June 24, 2026</strong></p>
+            
+            <h3>1. 30-Day Risk-Free Guarantee</h3>
+            <p>We stand fully behind the architectural integrity of AspisVault. If you determine the security parameters or feature toolsets do not align with your personal privacy criteria, you are eligible for an uncompromised full refund within 30 days of initial purchase.</p>
+            
+            <h3>2. Initiating a Refund Request</h3>
+            <p>To finalize a fallback request, forward your payment receipt details or transactional ID metrics to our dedicated help address: <strong>info@aspisvault.com</strong>. Refunds are cleared swiftly through our checkout providers (Gumroad or Lemon Squeezy) and returned to your original payment route.</p>
+            
+            <h3>3. Deactivation Terms</h3>
+            <p>Upon verification and issuance of a full transaction refund, your digital lifetime personal licensing parameter will be permanently revoked.</p>
+        </div>
+    </div>
+
+    <script>
+        const phrases = [
+            "Securing files...",
+            "100% Offline Ecosystem...",
+            "AES-256 Activated...",
+            "Your Privacy, Ironclad."
+        ];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = phrases[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typing-text').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = phrases[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typing-text').innerHTML = word.join("");
+                } else {
+                    if (phrases.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 50);
+            };
+            loopDeleting();
+        }
+
+        typingEffect();
+
+        /* MODAL CONTROL LOGIC */
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
