@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AspisVault: offline AES-256 encrypted vault for Windows</title>
+<meta name="description" content="Lock documents, photos, videos and recordings in one AES-256 encrypted file. Works 100% offline, runs from a USB stick, no account. One-time $4.99. Free demo.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A1120">
+<link rel="canonical" href="https://aspisvault.com/">
+<link rel="icon" type="image/x-icon" href="fc.ico">
+<link rel="icon" type="image/png" href="fc.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aspisvault.com/">
+<meta property="og:title" content="AspisVault: lock your private files before someone else reads them">
+<meta property="og:description" content="One AES-256 encrypted file for your documents, photos, videos and recordings. 100% offline, portable, no subscription.">
+<!-- EDIT: create a 1200x630 PNG (not a GIF) and upload it as og.png -->
+<meta property="og:image" content="https://aspisvault.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AspisVault: offline AES-256 encrypted vault for Windows">
+<meta name="twitter:description" content="Lock your private files in one encrypted file. 100% offline. Free demo available.">
+<meta name="twitter:image" content="https://aspisvault.com/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AspisVault",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "url": "https://aspisvault.com/",
+  "description": "Offline AES-256-GCM encrypted vault and document editor for Windows. Portable edition runs from a USB drive.",
+  "offers": { "@type": "Offer", "price": "4.99", "priceCurrency": "USD" }
+}
+</script>
+
+<!--
+  ANALYTICS (optional): paste the snippet from your cookieless analytics dashboard here
+  (Plausible, Umami or GoatCounter), then set ANALYTICS.enabled = true in the script at the bottom.
+-->
+
+<style>
+:root{
+  --ink:#0A1120; --ink-2:#111B30; --ink-3:#1C2A47;
+  --paper:#EEF2F6; --paper-2:#FFFFFF; --paper-line:#D3DBE6;
+  --on-dark:#E6ECF5; --muted-dark:#9FB0C8;
+  --on-paper:#0C1424; --muted-paper:#46566F;
+  --seal:#4CC9F0; --seal-deep:#08688A;
+  --alarm:#B81D32; --alarm-soft:#FFDDE1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.6;background:var(--ink);color:var(--on-dark)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(var(--wrap),100% - 2*clamp(1.25rem,4vw,2.5rem));margin-inline:auto}
+
+h1,h2,h3{margin:0;font-weight:700}
+h1,h2{font-family:var(--serif);letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,1rem + 3.9vw,3.8rem);line-height:1.05}
+h2{font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem);line-height:1.1}
+h3{font-size:1.2rem;line-height:1.3;font-weight:650}
+
+.on-dark{background:var(--ink);color:var(--on-dark);--muted:var(--muted-dark);--focus:var(--seal);--line:var(--ink-3)}
+.on-paper{background:var(--paper);color:var(--on-paper);--muted:var(--muted-paper);--focus:var(--seal-deep);--line:var(--paper-line)}
+.band{padding-block:clamp(4rem,8vw,7rem)}
+.muted{color:var(--muted)}
+.lead{font-size:clamp(1.1rem,1rem + .4vw,1.3rem);color:var(--muted);max-width:56ch}
+.section-head{max-width:46rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.section-head p{margin-top:1rem;color:var(--muted);max-width:58ch}
+
+:focus-visible{outline:3px solid var(--focus,var(--seal));outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.5rem;border:2px solid transparent;border-radius:8px;font-weight:650;font-size:1rem;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.on-dark .btn--primary{background:var(--seal);color:var(--ink)}
+.on-dark .btn--primary:hover{background:#7ADBF8}
+.on-dark .btn--ghost{border-color:var(--muted-dark);color:var(--on-dark)}
+.on-dark .btn--ghost:hover{border-color:var(--on-dark);background:rgba(255,255,255,.06)}
+.on-paper .btn--primary{background:var(--ink);color:#fff}
+.on-paper .btn--primary:hover{background:var(--ink-3)}
+.on-paper .btn--ghost{border-color:var(--on-paper);color:var(--on-paper)}
+.on-paper .btn--ghost:hover{background:rgba(12,20,36,.07)}
+.btn--ink{background:var(--ink);color:#fff;padding:.6rem 1rem;font-size:.92rem}
+.btn--ink:hover{background:var(--ink-3)}
+.btn--small{padding:.6rem 1rem;font-size:.92rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+
+/* Nav */
+.nav{position:relative;z-index:20;background:var(--ink);border-bottom:1px solid var(--ink-3)}
+.nav__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;min-height:64px;padding-block:.5rem}
+.brand{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;width:min(400px,100%);max-height:200px;padding:.5rem;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.05;letter-spacing:-.015em;text-align:center}
+.brand__logo{max-height:110px;width:auto;flex:none;object-fit:contain}
+.ico{width:1.6rem;height:1.6rem;flex:none}
+.nav__links{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+.nav__links a{text-decoration:none;color:var(--muted-dark);font-size:.95rem}
+.nav__links a:hover{color:var(--on-dark)}
+.nav .btn{padding:.55rem 1.1rem;font-size:.95rem}
+@media(max-width:860px){.nav__links{display:none}}
+
+/* Hero */
+.hero{padding-block:clamp(3rem,7vw,6rem)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero .lead{margin-top:1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;list-style:none;padding:0;margin:1.75rem 0 0;color:var(--muted);font-size:.95rem}
+.facts li{display:flex;align-items:center;gap:.5rem}
+.facts .ico{width:1.1rem;height:1.1rem;color:var(--seal)}
+@media(max-width:940px){.hero__grid{grid-template-columns:1fr}}
+
+/* "What a thief sees" card */
+.vault{border:1px solid;border-radius:14px;overflow:hidden;font-size:.95rem;transition:background-color .35s,color .35s,border-color .35s}
+.vault[data-mode="exposed"]{background:#F6F8FB;color:var(--on-paper);border-color:#C9D3E0}
+.vault[data-mode="sealed"]{background:var(--ink-2);color:var(--on-dark);border-color:#2B4066}
+.vault__bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.1rem;border-bottom:1px solid;font-size:.88rem}
+.vault[data-mode="exposed"] .vault__bar{background:#EAEFF5;border-color:#DCE3EC}
+.vault[data-mode="sealed"] .vault__bar{background:#0F1930;border-color:#22335A}
+.vault__status{font-weight:650;text-align:right}
+.vault[data-mode="exposed"] .vault__status{color:var(--alarm)}
+.vault[data-mode="sealed"] .vault__status{color:var(--seal)}
+.files{list-style:none;margin:0;padding:.3rem 0}
+.file{display:grid;grid-template-columns:2.7rem minmax(0,1fr);gap:.85rem;padding:.8rem 1.1rem;align-items:start}
+.files .file + .file{border-top:1px solid #E3E9F1}
+.badge{display:grid;place-items:center;height:2.1rem;border-radius:5px;background:#DDE5EF;color:#2A3A55;font:700 .7rem var(--mono)}
+.file__name{display:block;font-weight:650}
+.file__peek{display:block;color:#46566F;font-size:.88rem}
+mark{background:var(--alarm-soft);color:#7C1020;padding:0 .2em;border-radius:3px}
+.sealed{padding:1.1rem}
+.file--vault{padding:0 0 .9rem}
+.badge--asv{background:#16345A;color:var(--seal)}
+.sealed .file__peek{color:var(--muted-dark)}
+.cipher{margin:0;padding:.9rem 1rem;border:1px solid #1D2D4D;border-radius:8px;background:#0A1326;color:#6FA9C4;font:.8rem/1.7 var(--mono);letter-spacing:.02em;white-space:pre;overflow:hidden}
+.sealed__note{margin-top:.9rem;font-weight:650;color:var(--seal)}
+.toggle{display:inline-flex;margin-top:1.1rem;padding:4px;border:1px solid var(--ink-3);border-radius:10px;background:var(--ink-2)}
+.toggle__btn{padding:.6rem 1.1rem;border:0;border-radius:7px;background:none;color:var(--muted-dark);font:650 .92rem var(--sans);cursor:pointer}
+.toggle__btn[aria-pressed="true"]{background:var(--seal);color:var(--ink)}
+.toggle__btn[data-mode="exposed"][aria-pressed="true"]{background:var(--alarm-soft);color:#7C1020}
+.caption{margin-top:.7rem;color:var(--muted-dark);font-size:.85rem}
+
+/* Risks */
+.risks{list-style:none;margin:0;padding:0;border-top:2px solid var(--on-paper)}
+.risk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:1.25rem clamp(1.5rem,3vw,3rem);padding:1.75rem 0;border-bottom:1px solid var(--line)}
+.risk h3{font-family:var(--serif);font-size:1.5rem;line-height:1.2}
+.risk__fix{padding-left:1rem;border-left:3px solid var(--seal-deep)}
+.risk__fix strong{color:var(--seal-deep)}
+.pivot{margin-top:clamp(2.5rem,5vw,4rem);max-width:24em;font-family:var(--serif);font-size:clamp(1.6rem,1rem + 2vw,2.5rem);line-height:1.2;font-weight:700;text-wrap:balance}
+@media(max-width:900px){.risk{grid-template-columns:1fr}}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:0;padding:0;list-style:none;counter-reset:step}
+.step{position:relative;padding-top:4rem}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--seal);color:var(--ink);font:700 1.2rem var(--serif)}
+.step::after{content:"";position:absolute;top:1.35rem;left:3.4rem;right:-1rem;height:2px;background:var(--ink-3)}
+.step:last-child::after{display:none}
+.step h3{margin-bottom:.5rem}
+.step p{color:var(--muted)}
+.inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 3rem;margin:clamp(3rem,6vw,4.5rem) 0 0}
+.inside div{padding-top:1rem;border-top:1px solid var(--line)}
+.inside dt{font-weight:650;margin-bottom:.3rem}
+.inside dd{margin:0;color:var(--muted)}
+@media(max-width:800px){.steps,.inside{grid-template-columns:1fr}.step::after{display:none}}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem clamp(1.5rem,3vw,3rem)}
+.feat{padding-top:1.1rem;border-top:1px solid var(--line)}
+.feat h3{margin-bottom:.5rem}
+.feat p{color:var(--muted)}
+.more{margin-top:3rem}
+.more summary{cursor:pointer;font-weight:650;color:var(--seal)}
+.more__list{columns:2;column-gap:3rem;margin:1.25rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.more__list li{margin-bottom:.5rem;break-inside:avoid}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:clamp(3rem,6vw,5rem)}
+.panel{padding:clamp(1.5rem,3vw,2rem);border:1px solid var(--ink-3);border-radius:12px;background:var(--ink-2)}
+.panel h3{margin-bottom:.6rem}
+.panel p{color:var(--muted)}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}.more__list{columns:1}}
+
+/* Screenshots */
+.shots{margin-top:clamp(3.5rem,7vw,6rem)}
+.shot-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.shot-row + .shot-row{margin-top:clamp(2.5rem,5vw,4.5rem)}
+.shot-row--flip .shot-row__text{order:2}
+.shot-row__text h3{font-family:var(--serif);font-size:1.7rem;line-height:1.2;margin-bottom:.7rem}
+.shot-row__text p{color:var(--muted)}
+.shot{width:100%;border:1px solid var(--ink-3);border-radius:10px;box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+@media(max-width:800px){.shot-row{grid-template-columns:1fr}.shot-row--flip .shot-row__text{order:0}}
+
+/* Videos */
+.videos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.video-cell{aspect-ratio:16/9;border:1px solid var(--ink-3);border-radius:10px;background:var(--ink-2);overflow:hidden}
+.video-cell iframe{display:block;width:100%;height:100%;border:0}
+.video{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;padding:.9rem;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.video__play{align-self:flex-start;width:2.6rem;height:2.6rem;padding:.55rem;border-radius:50%;background:var(--seal);color:var(--ink);transition:background-color .15s}
+.video:hover .video__play{background:#7ADBF8}
+.video__title{font-size:.9rem;font-weight:600;line-height:1.3}
+.video-cell--cta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.8rem;padding:1rem;border-color:var(--seal);background:var(--seal);color:var(--ink)}
+.video-cell--cta p{font-weight:650;line-height:1.3}
+.videos-note{margin-top:1rem;color:var(--muted-dark);font-size:.88rem}
+.videos-note a{color:var(--seal);text-decoration:none}
+.videos-note a:hover{text-decoration:underline}
+@media(max-width:980px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.videos{grid-template-columns:1fr}}
+
+/* Try & buy */
+.deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:stretch}
+.deal{display:flex;flex-direction:column;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid var(--paper-line);border-radius:12px;background:var(--paper-2)}
+.deal--full{border:2px solid var(--on-paper)}
+.deal h3{font-family:var(--serif);font-size:1.7rem}
+.deal > p{margin-top:.5rem;color:var(--muted)}
+.price{margin-top:.8rem;font:700 2.6rem/1 var(--serif)}
+.price small{font:400 1rem var(--sans);color:var(--muted)}
+.ticks,.crosses{list-style:none;margin:1.25rem 0 0;padding:0}
+.ticks li,.crosses li{position:relative;padding-left:1.7rem;margin-bottom:.55rem}
+.ticks li::before{content:"";position:absolute;left:.05rem;top:.45em;width:.9rem;height:.5rem;border-left:2.5px solid var(--seal-deep);border-bottom:2.5px solid var(--seal-deep);transform:rotate(-45deg)}
+.crosses li::before{content:"\00d7";position:absolute;left:.1rem;top:-.05em;color:var(--alarm);font-size:1.3rem;font-weight:700}
+.deal__actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:auto;padding-top:1.5rem}
+.deal__note{margin-top:.9rem;color:var(--muted);font-size:.88rem}
+.deal__box{width:min(190px,45%);margin:0 0 .5rem auto}
+.verify{margin-top:1.5rem;padding:1.1rem 1.4rem;border:1px solid var(--paper-line);border-radius:12px;background:var(--paper-2)}
+.verify summary{cursor:pointer;font-weight:650}
+.verify p,.verify table{margin-top:.8rem}
+.verify code{font:.82rem var(--mono);word-break:break-all}
+.verify table{width:100%;border-collapse:collapse;font-size:.92rem}
+.verify th,.verify td{padding:.5rem .6rem;border-top:1px solid var(--paper-line);text-align:left;vertical-align:top}
+@media(max-width:860px){.deals{grid-template-columns:1fr}}
+
+/* Limits + FAQ */
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem)}
+.limits h3{font-family:var(--serif);font-size:1.5rem}
+.audit{margin-top:2rem;padding:1rem 1.25rem;border-left:3px solid var(--alarm);background:var(--paper-2)}
+.faq{border-top:2px solid var(--on-paper)}
+.faq details{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:1rem;font-size:1.1rem;font-weight:650;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1;font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{max-width:62ch;margin-top:.8rem;color:var(--muted)}
+@media(max-width:800px){.limits{grid-template-columns:1fr}}
+
+/* Final CTA + footer */
+.final{text-align:center}
+.final p{margin:1rem auto 0;color:var(--muted);max-width:44ch}
+.final .cta-row{justify-content:center}
+.footer{padding-block:2.5rem;border-top:1px solid var(--ink-3);font-size:.92rem;color:var(--muted-dark)}
+.footer__in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem 2rem}
+.footer__credit{margin-top:.25rem;font-size:.84rem;color:var(--muted-dark)}
+.footer a,.linklike{color:var(--seal);text-decoration:none}
+.linklike{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.footer a:hover,.linklike:hover{text-decoration:underline}
+.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+
+/* Legal dialogs */
+dialog{width:min(760px,100% - 2rem);padding:0;border:1px solid var(--ink-3);border-radius:12px;background:var(--ink-2);color:var(--on-dark)}
+dialog::backdrop{background:rgba(5,9,18,.82)}
+.dialog__body{max-height:78vh;overflow:auto;padding:clamp(1.5rem,4vw,2.5rem)}
+.dialog__body h2{font-size:1.8rem;margin-bottom:.4rem}
+.dialog__body h3{margin-top:1.6rem;color:var(--seal)}
+.dialog__body p{margin-top:.6rem;color:var(--on-dark)}
+.dialog__body .btn{margin-top:1.8rem}
+.dialog__date{color:var(--muted-dark)!important;font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<noscript><style>.toggle,.caption{display:none}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6L12 2.5Z" fill="currentColor"/><rect x="8.6" y="10.8" width="6.8" height="5.2" rx="1" fill="#0A1120"/><path d="M9.8 10.8V9.4a2.2 2.2 0 0 1 4.4 0v1.4" fill="none" stroke="#0A1120" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav on-dark">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="AspisVault home"><img class="brand__logo" src="fc.png" alt="AspisVault logo">AspisVault</a>
+    <ul class="nav__links">
+      <li><a href="#risks">The risks</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#try">Demo and price</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn--primary" href="#try" data-track="nav-demo">Free demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero on-dark" id="top">
+  <div class="wrap hero__grid">
+    <div>
+      <h1>Your private files, locked before anyone else can read them.</h1>
+      <p class="lead">Ransomware gangs, infostealer malware and a stolen laptop all end the same way: your documents in someone else's hands. AspisVault seals them in one AES-256 encrypted file that works completely offline.</p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="#try" data-track="hero-demo">Download the free demo</a>
+        <a class="btn btn--ghost" href="https://aspisvault.gumroad.com/l/ToolKit" target="_blank" rel="noopener" data-track="hero-buy">Buy for $4.99</a>
+      </div>
+      <ul class="facts">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Works fully offline</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Runs from a USB stick</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>One payment, no subscription</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="vault" id="vault" data-mode="exposed">
+        <div class="vault__bar">
+          <span>This PC &gt; Documents</span>
+          <span class="vault__status" id="vaultStatus" role="status" aria-live="polite">Readable by anyone who copies it</span>
+        </div>
+        <ul class="files" id="viewExposed">
+          <li class="file"><span class="badge">TXT</span><span><span class="file__name">bank-logins.txt</span><span class="file__peek">IBAN <mark>GR00 0000 0000 0000 0000 0000 000</mark></span></span></li>
+          <li class="file"><span class="badge">PDF</span><span><span class="file__name">passport-scan.pdf</span><span class="file__peek">Surname <mark>EXAMPLE</mark>, document no. <mark>000000000</mark></span></span></li>
+          <li class="file"><span class="badge">DOC</span><span><span class="file__name">client-settlement.docx</span><span class="file__peek">Confidential: agreed amount <mark>00,000 EUR</mark></span></span></li>
+          <li class="file"><span class="badge">MP4</span><span><span class="file__name">family-videos.mp4</span><span class="file__peek">Plays in any video player</span></span></li>
+        </ul>
+        <div class="sealed" id="viewSealed" hidden>
+          <div class="file file--vault"><span class="badge badge--asv">ASV</span><span><span class="file__name">private.asv</span><span class="file__peek">1 file, everything inside</span></span></div>
+          <pre class="cipher" id="cipher" aria-label="Encrypted data that cannot be read"></pre>
+          <p class="sealed__note">Unreadable without your Vault Key.</p>
+        </div>
+      </div>
+      <div class="toggle" role="group" aria-label="Compare what a thief sees">
+        <button type="button" class="toggle__btn" data-mode="exposed" aria-pressed="true">Without encryption</button>
+        <button type="button" class="toggle__btn" data-mode="sealed" aria-pressed="false">With AspisVault</button>
+      </div>
+      <p class="caption">Sample data for illustration. Press the buttons to compare what a thief would see.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="band on-paper" id="risks">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Four ordinary ways private files get out</h2>
+      <p>Nobody has to target you personally. Automated attacks, one careless click or plain bad luck are enough.</p>
+    </div>
+    <ul class="risks">
+      <li class="risk">
+        <h3>Malware that copies your files</h3>
+        <p>A fake download or a booby-trapped email installs a program that quietly gathers documents and saved passwords from your PC and sends them away. You may never see a warning.</p>
+        <p class="risk__fix"><strong>With AspisVault:</strong> the thief gets an .asv file. Without your Vault Key it is unreadable noise.</p>
+      </li>
+      <li class="risk">
+        <h3>Ransomware that threatens to publish</h3>
+        <p>Many ransomware gangs now copy your files before locking them, then demand payment to keep them private. Restoring a backup doesn't un-leak what they already took.</p>
+        <p class="risk__fix"><strong>With AspisVault:</strong> what they copy is encrypted. Publishing it exposes nothing.</p>
+      </li>
+      <li class="risk">
+        <h3>A lost or stolen laptop or USB drive</h3>
+        <p>A Windows password alone doesn't encrypt your files. Unless the drive itself is encrypted, it can be read from another computer in minutes.</p>
+        <p class="risk__fix"><strong>With AspisVault:</strong> what is stored in the vault is already encrypted, wherever the drive ends up.</p>
+      </li>
+      <li class="risk">
+        <h3>A breached cloud or email account</h3>
+        <p>Files in cloud storage or old email attachments are only as safe as one password. One successful phishing email and the whole folder is open.</p>
+        <p class="risk__fix"><strong>With AspisVault:</strong> keep a copy in the cloud if you like. What gets uploaded is already encrypted.</p>
+      </li>
+    </ul>
+    <p class="pivot">You can't stop every break-in. You can make whatever is stolen unreadable.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="band on-dark" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>One vault file. Three steps.</h2>
+      <p>No account to create, no server to trust. Everything happens on your own computer.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Create your Vault Key</h3><p>Choose a strong passphrase of at least 12 characters. It never leaves your computer, and nobody can recover it for you.</p></li>
+      <li class="step"><h3>Add what matters</h3><p>Type notes, then drop in PDFs, photos, videos or audio recordings. Everything lives together in one document.</p></li>
+      <li class="step"><h3>Close it</h3><p>Everything is encrypted into a single .asv file. Back it up, copy it, or carry it on a USB stick.</p></li>
+    </ol>
+
+    <dl class="inside">
+      <div><dt>AES-256-GCM</dt><dd>The cipher that scrambles your data. It also detects any tampering with the file.</dd></div>
+      <div><dt>Argon2id</dt><dd>Turns your passphrase into the encryption key. It is slow and memory-hungry on purpose, so guessing passphrases at scale is expensive.</dd></div>
+      <div><dt>A fresh random value for every block</dt><dd>Identical files never produce identical encrypted data, so patterns don't show through.</dd></div>
+      <div><dt>Your key is never stored</dt><dd>Only a verification check is kept on disk, not the key. Lose the key and the data is gone for everyone, including us.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="band on-dark" id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Built for real documents, not just notes</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><h3>A real text editor</h3><p>Write with your own fonts and colors, then drop documents, images, video and audio right into the page.</p></div>
+      <div class="feat"><h3>Photos in browsable galleries</h3><p>Add dozens or hundreds of images at once. They collapse into one tidy block you can zoom and flip through.</p></div>
+      <div class="feat"><h3>Large videos, no waiting</h3><p>Videos up to 12 GB play straight from the encrypted file, decrypted as they stream.</p></div>
+      <div class="feat"><h3>Record audio into the vault</h3><p>Record from your microphone for as long as you need. Audio is encrypted while it is being recorded.</p></div>
+      <div class="feat"><h3>Any file type</h3><p>PDF, Word, Excel, ZIP, installers, disk images. Open them with your usual apps and update the vault copy when you're done.</p></div>
+      <div class="feat"><h3>Crash protection</h3><p>If the power fails mid-save, encrypted recovery data restores your work the next time you open the file.</p></div>
+    </div>
+
+    <details class="more">
+      <summary>See every feature</summary>
+      <ul class="more__list">
+        <li>Read-only mode for safe viewing</li>
+        <li>Compact a file to reclaim space after deleting media</li>
+        <li>Export a decrypted HTML copy with all media included</li>
+        <li>Panic key: type !!PANIC!! at the Vault Key prompt to close instantly</li>
+        <li>Screenshot and screen-capture protection for the app window</li>
+        <li>Growing delay after wrong Vault Key attempts</li>
+        <li>Clipboard cleared after you enter your Vault Key, and paste blocked in that field</li>
+        <li>Temporary files overwritten before they are deleted</li>
+        <li>Leftover temporary files cleaned up at every start</li>
+        <li>11 color themes</li>
+      </ul>
+    </details>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>Portable edition</h3>
+        <p>Runs from any folder or USB drive with nothing to install. Temporary files stay inside the program folder and are wiped when you close it. It doesn't use the registry, AppData or the Windows temp folder, so the host PC keeps no trace.</p>
+      </div>
+      <div class="panel">
+        <h3>Installer edition</h3>
+        <p>Installs into Program Files with a Start menu entry and an optional desktop shortcut. Settings and working files live in your own Windows user profile (%APPDATA%\AspisVault), separate from other Windows accounts.</p>
+      </div>
+    </div>
+
+    <div class="shots">
+      <!-- EDIT: adjust the alt text of each screenshot to describe what it really shows -->
+      <div class="shot-row">
+        <div class="shot-row__text"><h3>Everything in one place</h3><p>Notes, scans, photos, video and recordings sit in a single document. One file to back up, one file to carry.</p></div>
+        <img class="shot" src="screenshot1.png" alt="The AspisVault editor with an encrypted document" loading="lazy" decoding="async">
+      </div>
+      <div class="shot-row shot-row--flip">
+        <div class="shot-row__text"><h3>Nothing leaves your computer</h3><p>AspisVault has no accounts, no cloud and no telemetry. It doesn't need an internet connection to work.</p></div>
+        <img class="shot" src="screenshot2.png" alt="AspisVault working fully offline" loading="lazy" decoding="async">
+      </div>
+      <div class="shot-row">
+        <div class="shot-row__text"><h3>Take it anywhere</h3><p>Copy the portable edition to a USB stick or an external SSD and use it on any Windows 10 or 11 PC.</p></div>
+        <img class="shot" src="screenshot3.png" alt="AspisVault portable edition running from a USB drive" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="band on-dark" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>See it in action</h2>
+      <p>Short walkthroughs of the things people ask about most.</p>
+    </div>
+    <div class="videos">
+      <div class="video-cell"><button type="button" class="video" data-yt="xrZhSv_KaKQ" data-title="Getting started: your first vault"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">Getting started: your first vault</span></button></div>
+      <div class="video-cell"><button type="button" class="video" data-yt="VryjY5L1oMs" data-title="The text editor: formatting and importing files"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">The text editor: formatting and importing files</span></button></div>
+      <div class="video-cell"><button type="button" class="video" data-yt="IYfFyTyZD7o" data-title="Handling massive files and many formats"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">Handling massive files and many formats</span></button></div>
+      <div class="video-cell"><button type="button" class="video" data-yt="zbFAGmaTyw8" data-title="Storing and viewing images in the vault"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">Storing and viewing images in the vault</span></button></div>
+      <div class="video-cell"><button type="button" class="video" data-yt="W4uH5Pz7PKs" data-title="Inserting and playing 4K video"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">Inserting and playing 4K video</span></button></div>
+      <div class="video-cell"><button type="button" class="video" data-yt="DUTuax_uuuw" data-title="Recording encrypted audio"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">Recording encrypted audio</span></button></div>
+      <div class="video-cell"><button type="button" class="video" data-yt="YVC0ulg2Hc0" data-title="Crash recovery explained"><svg class="video__play" aria-hidden="true"><use href="#i-play"/></svg><span class="video__title">Crash recovery explained</span></button></div>
+      <div class="video-cell video-cell--cta"><p>Seen enough?</p><a class="btn btn--ink" href="#try" data-track="videos-demo">Get the free demo</a></div>
+    </div>
+    <p class="videos-note">Click any video to play fullscreen here (privacy-enhanced mode), or <a href="https://www.youtube.com/results?search_query=AspisVault" target="_blank" rel="noopener">watch directly on YouTube</a>.</p>
+  </div>
+</section>
+
+<!-- TRY AND BUY -->
+<section class="band on-paper" id="try">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Try it free. Keep it for $4.99.</h2>
+      <p>Test AspisVault with your own files before you pay anything. If you buy, it's a single payment with no subscription.</p>
+    </div>
+
+    <div class="deals">
+      <div class="deal">
+        <h3>Free demo</h3>
+        <p>The full program with a few limits, so you can try it on real files.</p>
+        <ul class="ticks">
+          <li>Files up to 1 GB</li>
+          <li>Recordings up to 60 seconds</li>
+          <!-- EDIT: add any other demo limits here, one <li> each -->
+          <li>Everything else works the same</li>
+          <li>No account, no sign-up</li>
+        </ul>
+        <div class="deal__actions">
+          <a class="btn btn--primary" id="btn-installer-demo" href="https://github.com/AspisVault/aspisvault-demo/releases/download/v1.0.0-demo/AspisVault_Installer_Demo.exe" rel="noopener" data-track="download-demo-installer">Download installer</a>
+          <a class="btn btn--ghost" id="btn-portable-demo" href="https://github.com/AspisVault/aspisvault-demo/releases/download/v1.0.0-demo/AspisVault_Portable_Demo.zip" rel="noopener" data-track="download-demo-portable">Download portable (ZIP)</a>
+        </div>
+        <p class="deal__note">Windows 10 and 11, 64-bit. Choose the installer for everyday use, or the portable ZIP to run it from a USB stick.</p>
+      </div>
+
+      <div class="deal deal--full">
+        <img class="deal__box" src="box.png" alt="AspisVault software box" loading="lazy" decoding="async">
+        <h3>Full version</h3>
+        <p class="price">$4.99 <small>one-time payment</small></p>
+        <ul class="ticks">
+          <li>No demo limits</li>
+          <li>Lifetime personal license</li>
+          <li>30-day money-back guarantee</li>
+          <!-- EDIT: keep this line only if demo files really open in the full version -->
+          <li>Files made in the demo open in the full version</li>
+        </ul>
+        <div class="deal__actions">
+          <a class="btn btn--primary" href="https://aspisvault.gumroad.com/l/ToolKit" target="_blank" rel="noopener" data-track="buy-gumroad">Buy on Gumroad</a>
+          <a class="btn btn--ghost btn--small" href="https://aspisvault.itch.io/aspisvault" target="_blank" rel="noopener" data-track="buy-itch">Itch.io</a>
+          <a class="btn btn--ghost btn--small" href="https://payhip.com/b/PYceq" target="_blank" rel="noopener" data-track="buy-payhip">Payhip</a>
+        </div>
+      </div>
+    </div>
+
+    <details class="verify">
+      <summary>Windows or your antivirus shows a warning?</summary>
+      <p>Small, new programs can trigger Windows SmartScreen or antivirus warnings simply because few people have downloaded them yet. You can check that your download is the file we published by comparing its SHA-256 checksum. In PowerShell, run <code>Get-FileHash .\filename</code> and compare the result.</p>
+      <div id="hashes">
+        <table>
+          <tr><th>File</th><th>SHA-256</th></tr>
+          <!-- EDIT: paste the real hashes after every release. While a value starts with REPLACE, this table stays hidden. -->
+          <tr><td>AspisVault_Installer_Demo.exe</td><td><code data-hash>REPLACE-WITH-SHA256</code></td></tr>
+          <tr><td>AspisVault_Portable_Demo.zip</td><td><code data-hash>REPLACE-WITH-SHA256</code></td></tr>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- HONEST LIMITS -->
+<section class="band on-paper" id="limits" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What AspisVault protects, and what it can't</h2>
+      <p>Encryption is powerful, but it isn't magic. Here is the honest picture.</p>
+    </div>
+    <div class="limits">
+      <div>
+        <h3>It protects</h3>
+        <ul class="ticks">
+          <li>Your files inside the vault, wherever the .asv file ends up</li>
+          <li>A copied, stolen or leaked vault file</li>
+          <li>Your privacy from any server, because there isn't one</li>
+          <li>The host PC, with the portable edition: it keeps no trace</li>
+        </ul>
+      </div>
+      <div>
+        <h3>It can't</h3>
+        <ul class="crosses">
+          <li>Protect a computer that is already compromised. A keylogger can see what you type.</li>
+          <li>Stop ransomware from destroying your vault file. Keep backups.</li>
+          <li>Recover a lost Vault Key. Nobody can, including us.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="audit"><strong>Independent audit:</strong> AspisVault uses standard, widely reviewed encryption (AES-256-GCM and Argon2id) rather than anything homemade, but the program as a whole has not yet been independently audited. That is one reason the demo is free.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band on-paper" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><h2>Questions people ask</h2></div>
+    <div class="faq">
+      <details><summary>What if I forget my Vault Key?</summary><p>Your data can't be recovered. There is no reset, no backdoor and no recovery service. Write your Vault Key down and keep it in a safe place, ideally in two places.</p></details>
+      <details><summary>Does AspisVault connect to the internet?</summary><p>No. The program has no telemetry and makes no network connections. It works fully offline.</p></details>
+      <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11, 64-bit. There is no Mac or Linux version.</p></details>
+      <details><summary>Should I pick the portable or the installer edition?</summary><p>Pick the installer for a computer you use every day. Pick the portable edition if you want to run AspisVault from a USB stick or an external SSD and leave nothing behind on the host PC.</p></details>
+      <details><summary>Can I trust a small developer's encryption?</summary><p>AspisVault builds on standard, well-reviewed building blocks (AES-256-GCM and Argon2id) instead of inventing its own. It has not been independently audited yet, and we say so openly. The free demo lets you judge it with your own files before you rely on it.</p></details>
+      <details><summary>Will my antivirus complain?</summary><p>Occasionally. New programs from small publishers can trigger SmartScreen or antivirus warnings. See "Windows or your antivirus shows a warning?" in the demo section for how to check your download.</p></details>
+      <details><summary>What is your refund policy?</summary><p>You can get a full refund within 30 days of purchase. Email <a href="mailto:info@aspisvault.com">info@aspisvault.com</a> with your receipt.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="band on-dark final">
+  <div class="wrap">
+    <h2>Lock your files today.</h2>
+    <p>Try the free demo with your own documents, then decide.</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="#try" data-track="final-demo">Download the free demo</a>
+      <a class="btn btn--ghost" href="https://aspisvault.gumroad.com/l/ToolKit" target="_blank" rel="noopener" data-track="final-buy">Buy for $4.99</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap footer__in">
+    <div>
+      <div>&copy; <span id="year">2026</span> AspisVault. All rights reserved.</div>
+      <div class="footer__credit">Developed by Fanis &amp; AspisVault Team</div>
+    </div>
+    <div>Questions? <a href="mailto:info@aspisvault.com">info@aspisvault.com</a></div>
+    <div>Secure checkout through Gumroad, Itch.io and Payhip.</div>
+    <div class="legal">
+      <button type="button" class="linklike" data-open="privacy">Privacy policy</button>
+      <button type="button" class="linklike" data-open="terms">Terms of service</button>
+      <button type="button" class="linklike" data-open="refund">Refund policy</button>
+    </div>
+  </div>
+</footer>
+
+<!-- LEGAL DIALOGS -->
+<!-- EDIT: have these texts reviewed. I only corrected store names, terminology and formatting, and added the website and analytics notes. -->
+<dialog id="privacy" aria-labelledby="privacy-h"><div class="dialog__body">
+  <h2 id="privacy-h">Privacy policy</h2>
+  <p class="dialog__date">Last updated: December 12, 2026</p>
+  <h3>1. The program collects nothing</h3>
+  <p>AspisVault does not collect, store or transmit personal data, credentials, encryption keys, files or usage statistics. Everything you type, embed, record or encrypt stays in your device's memory and on your own storage.</p>
+  <h3>2. The program works offline</h3>
+  <p>AspisVault makes no network connections and contains no telemetry. Your encrypted data stays under your control.</p>
+  <h3>3. This website</h3>
+  <p id="analytics-note" hidden>This website counts page views and clicks on download and purchase buttons with a cookieless analytics service. It sets no cookies, builds no personal profiles and shows no ads.</p>
+  <p>Videos load from YouTube in privacy-enhanced mode only after you press play. Demo downloads are hosted on GitHub, which may process your IP address under its own policy.</p>
+  <h3>4. Purchases</h3>
+  <p>Payments are handled by our checkout providers (Gumroad, Itch.io and Payhip). We never receive or store your card details.</p>
+  <form method="dialog"><button class="btn btn--primary">Close</button></form>
+</div></dialog>
+
+<dialog id="terms" aria-labelledby="terms-h"><div class="dialog__body">
+  <h2 id="terms-h">Terms of service</h2>
+  <p class="dialog__date">Last updated: December 12, 2026</p>
+  <h3>1. Software license</h3>
+  <p>After payment is confirmed, you receive a non-exclusive, non-transferable, lifetime personal license to run AspisVault on your own computers.</p>
+  <h3>2. Zero-knowledge design and your responsibility</h3>
+  <p>Your Vault Key is the only way to decrypt your data. It is never stored or recoverable by us. <strong>If you lose or forget your Vault Key, your encrypted data cannot be recovered.</strong> We have no ability to bypass, unlock or retrieve it.</p>
+  <h3>3. Limitation of liability</h3>
+  <p>AspisVault is provided "as is" and "as available". Although it includes recovery features, the developer is not liable for data loss caused by hardware failure, deleting your Vault Key, system corruption or the compromise of third-party systems.</p>
+  <form method="dialog"><button class="btn btn--primary">Close</button></form>
+</div></dialog>
+
+<dialog id="refund" aria-labelledby="refund-h"><div class="dialog__body">
+  <h2 id="refund-h">Refund policy</h2>
+  <p class="dialog__date">Last updated: December 12, 2026</p>
+  <h3>1. 30-day guarantee</h3>
+  <p>If AspisVault doesn't meet your needs, you can request a full refund within 30 days of purchase.</p>
+  <h3>2. How to request a refund</h3>
+  <p>Email your receipt or transaction ID to <strong>info@aspisvault.com</strong>. Refunds are processed through the store where you bought (Gumroad, Itch.io or Payhip) and returned to your original payment method.</p>
+  <h3>3. After a refund</h3>
+  <p>When a refund is issued, your license for AspisVault is revoked.</p>
+  <form method="dialog"><button class="btn btn--primary">Close</button></form>
+</div></dialog>
+
+<script>
+/* ---------- Analytics hook ----------
+   1) Paste your cookieless analytics snippet in the <head> (see comment there).
+   2) Set enabled to true. That also shows the analytics note in the privacy policy.   */
+const ANALYTICS = { enabled: false };
+
+function track(name, props){
+  try{
+    if (window.umami && window.umami.track) window.umami.track(name, props);
+    else if (typeof window.plausible === "function") window.plausible(name, { props: props });
+    else if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "event/" + name, title: name, event: true });
+  }catch(e){}
+}
+document.addEventListener("click", function(e){
+  const el = e.target.closest("[data-track]");
+  if (el) track(el.dataset.track);
+});
+if (ANALYTICS.enabled) document.getElementById("analytics-note").hidden = false;
+
+/* ---------- Silent CounterAPI tracker (visible only via API endpoints) ---------- */
+(function(){
+  const NAMESPACE = "aspisvault-site-v3";
+
+  // Page views (+1 on load)
+  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/page-views/up`, { keepalive: true }).catch(() => {});
+
+  // Demo download button clicks (+1 on click)
+  const demoButtons = [
+    { id: "btn-portable-demo", key: "demo-portable-clicks" },
+    { id: "btn-installer-demo", key: "demo-installer-clicks" }
+  ];
+
+  demoButtons.forEach(({ id, key }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", () => {
+      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${key}/up`, { keepalive: true }).catch(() => {});
+    });
+  });
+})();
+
+/* ---------- "What a thief sees" card ---------- */
+(function(){
+  const vault = document.getElementById("vault");
+  if (!vault) return;
+  const viewExposed = document.getElementById("viewExposed");
+  const viewSealed  = document.getElementById("viewSealed");
+  const cipher      = document.getElementById("cipher");
+  const status      = document.getElementById("vaultStatus");
+  const buttons     = document.querySelectorAll(".toggle__btn");
+  const reduce      = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let touched = false;
+
+  function randomHex(bytes){
+    const a = new Uint8Array(bytes);
+    crypto.getRandomValues(a);
+    return Array.from(a, b => b.toString(16).padStart(2, "0")).join("");
+  }
+  function cipherText(){
+    const lines = [];
+    for (let i = 0; i < 7; i++) lines.push(randomHex(12).match(/.{4}/g).join(" "));
+    return lines.join("\n");
+  }
+  function scramble(el, finalText, ms){
+    const chars = "0123456789abcdef";
+    const start = performance.now();
+    (function tick(now){
+      const p = Math.min(1, (now - start) / ms);
+      const keep = Math.floor(finalText.length * p);
+      let out = finalText.slice(0, keep);
+      for (let i = keep; i < finalText.length; i++){
+        const c = finalText[i];
+        out += (c === " " || c === "\n") ? c : chars[(Math.random() * 16) | 0];
+      }
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  function setMode(mode, byUser){
+    if (byUser) { touched = true; track("hero-toggle-" + mode); }
+    const sealed = mode === "sealed";
+    vault.dataset.mode = mode;
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    viewExposed.hidden = sealed;
+    viewSealed.hidden  = !sealed;
+    status.textContent = sealed ? "Encrypted with AES-256-GCM" : "Readable by anyone who copies it";
+    if (sealed){
+      const t = cipherText();
+      if (reduce) cipher.textContent = t; else scramble(cipher, t, 800);
+    }
+  }
+  buttons.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode, true)));
+  if (!reduce) setTimeout(() => { if (!touched) setMode("sealed", false); }, 2800);
+})();
+
+/* ---------- Click-to-load YouTube (no third-party requests until play) ---------- */
+document.querySelectorAll(".video[data-yt]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.dataset.yt) + "?autoplay=1&rel=0";
+    f.title = btn.dataset.title;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    btn.replaceWith(f);
+    f.focus();
+    track("video-play", { video: btn.dataset.yt });
+  });
+});
+
+/* ---------- Legal dialogs ---------- */
+document.querySelectorAll("[data-open]").forEach(function(b){
+  b.addEventListener("click", function(){ document.getElementById(b.dataset.open).showModal(); });
+});
+document.querySelectorAll("dialog").forEach(function(d){
+  d.addEventListener("click", function(e){ if (e.target === d) d.close(); });
+});
+
+/* ---------- Hide checksum table until real hashes are pasted ---------- */
+if (Array.from(document.querySelectorAll("[data-hash]")).some(c => /REPLACE/.test(c.textContent))){
+  const h = document.getElementById("hashes");
+  if (h) h.hidden = true;
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+```[cite: 5]
